@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @ObservedObject var settings = Settings.shared
     @ObservedObject var learning = Learning.shared
+    @ObservedObject var updater = Updater.shared
     @ObservedObject var controller: Controller
     @ObservedObject var downloader: ModelDownloader
     @State private var atLogin = SMAppService.mainApp.status == .enabled
@@ -49,6 +50,7 @@ struct SettingsView: View {
                 }
                 .onChange(of: settings.modelPath) { controller.reloadModel() }
             }
+            Section("Updates") { updates }
             Section("Suggestions") {
                 Toggle("Show suggestions", isOn: $settings.enabled)
                 Toggle("Show floating icon", isOn: $settings.showIndicator)
@@ -111,6 +113,36 @@ struct SettingsView: View {
         }
         .formStyle(.grouped)
         .onChange(of: downloader.state) { _, s in if s == .done { controller.reloadModel() } }
+    }
+
+    @ViewBuilder private var updates: some View {
+        LabeledContent("Version \(updater.version)") {
+            switch updater.state {
+            case .checking: ProgressView().controlSize(.small)
+            case .installing(let r): HStack { ProgressView().controlSize(.small); Text("Installing \(r.version)…") }
+            case .available(let r):
+                Button(updater.canInstall ? "Update to \(r.version)" : "Get \(r.version)…") { updater.install() }.buttonStyle(.borderedProminent)
+            case .latest: HStack { Text("Up to date"); Button("Check Again") { updater.check() } }
+            case .idle, .failed: Button("Check for Updates") { updater.check() }
+            }
+        }
+        if updater.available != nil {
+            HStack {
+                Text(updater.canInstall ? "CompleteType will close and reopen." : "This copy can't update itself. You can download the new version.")
+                Spacer()
+                Link("What's new", destination: Update.page)
+            }
+            .font(.caption).foregroundStyle(.secondary)
+        }
+        if case .failed(let m) = updater.state {
+            HStack {
+                Text(m).foregroundStyle(.red)
+                Spacer()
+                Link("Open GitHub", destination: Update.page)
+            }
+            .font(.caption)
+        }
+        Toggle("Check for updates once a day", isOn: $settings.checkForUpdates)
     }
 
     @ViewBuilder private var download: some View {

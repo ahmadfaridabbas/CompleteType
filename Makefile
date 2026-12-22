@@ -2,6 +2,7 @@
 # make install build it and copy it to /Applications
 # make test    run the tests
 # make dmg     build dist/CompleteType-<version>.dmg for other people
+# make signing-identity  once: create the certificate that signs releases
 # make notarize  after `make dmg` with a Developer ID; see README
 APP := CompleteType.app
 VERSION := $(shell plutil -extract CFBundleShortVersionString raw Packaging/Info.plist)
@@ -12,11 +13,14 @@ find-id = $(shell security find-identity -v -p codesigning | grep '$(1)' | grep 
 SIGN ?= $(or $(call find-id,Developer ID Application),$(call find-id,Apple Development),-)
 # Copies for others use Developer ID or no name at all: a development
 # certificate would show your personal details and macOS would not trust it.
-DIST_SIGN ?= $(or $(call find-id,Developer ID Application),-)
+# "CompleteType Release" is self-made (see PUBLISHING.md). Updates must carry it.
+RELEASE_ID = $(shell security find-identity -p codesigning | grep '"CompleteType Release"' | grep -oE '[0-9A-F]{40}' | head -1)
+DIST_SIGN ?= $(or $(call find-id,Developer ID Application),$(RELEASE_ID),-)
+ZIP := dist/CompleteType-$(VERSION).zip
 FLAGS = $(if $(filter -,$(1)),,$(if $(call find-id,Developer ID Application),--options runtime --timestamp))
 NOTARY_PROFILE ?= CompleteType
 
-.PHONY: app install test dmg notarize site-art checksum
+.PHONY: signing-identity app install test dmg notarize site-art checksum
 LLAMA := Vendor/llama.xcframework
 LLAMA_URL := https://github.com/ggml-org/llama.cpp/releases/download/b13597/llama-b13597-xcframework.zip
 LLAMA_SHA := 0c5eb6015d5622c4f3090847618ec9173bff77d1e713ba92a9e6aac68fb8b99d
@@ -64,16 +68,21 @@ dmg: $(LLAMA) build/AppIcon.icns
 	rm -rf build/dmg
 	mkdir -p build/dmg dist
 	$(call bundle,build/dmg/CompleteType.app,$(DIST_SIGN))
+	rm -f $(ZIP)
+	ditto -c -k --keepParent build/dmg/CompleteType.app $(ZIP)
 	ln -s /Applications build/dmg/Applications
 	cp Packaging/ReadMe.txt "build/dmg/Read Me First.txt"
 	hdiutil create -quiet -ov -volname CompleteType -srcfolder build/dmg -format UDZO $(DMG)
 	# A second copy with the same ID would confuse the permission settings.
 	rm -rf build/dmg
 	$(MAKE) checksum
-	@echo "Built $(DMG)"
+	@echo "Built $(DMG) and $(ZIP)"
 
 checksum:
-	cd dist && shasum -a 256 $(notdir $(DMG)) > SHA256SUMS.txt
+	cd dist && shasum -a 256 $(notdir $(DMG) $(ZIP)) > SHA256SUMS.txt
+
+signing-identity:
+	Packaging/signing-identity.sh
 
 site-art:
 	mkdir -p build

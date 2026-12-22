@@ -19,12 +19,13 @@ final class Settings: ObservableObject {
     @Published var showIndicator: Bool { didSet { d.set(showIndicator, forKey: "showIndicator") } }
     @Published var useClipboard: Bool { didSet { d.set(useClipboard, forKey: "useClipboard") } }
     @Published var learn: Bool { didSet { d.set(learn, forKey: "learn") } }
+    @Published var checkForUpdates: Bool { didSet { d.set(checkForUpdates, forKey: "checkForUpdates") } }
     @Published var instructions: String { didSet { d.set(instructions, forKey: "instructions") } }
     @Published var modelPath: String { didSet { d.set(modelPath, forKey: "modelPath") } }
     @Published var disabledApps: Set<String> { didSet { d.set(disabledApps.sorted(), forKey: "disabledApps") } }
 
     private init() {
-        d.register(defaults: ["enabled": true, "maxWords": 8, "strictness": 0.4, "showIndicator": true])
+        d.register(defaults: ["enabled": true, "maxWords": 8, "strictness": 0.4, "showIndicator": true, "checkForUpdates": true])
         enabled = d.bool(forKey: "enabled")
         maxWords = d.integer(forKey: "maxWords")
         strictness = d.double(forKey: "strictness")
@@ -32,6 +33,7 @@ final class Settings: ObservableObject {
         showIndicator = d.bool(forKey: "showIndicator")
         useClipboard = d.bool(forKey: "useClipboard")
         learn = d.bool(forKey: "learn")
+        checkForUpdates = d.bool(forKey: "checkForUpdates")
         instructions = d.string(forKey: "instructions") ?? ""
         modelPath = d.string(forKey: "modelPath") ?? ""
         disabledApps = d.stringArray(forKey: "disabledApps").map(Set.init) ?? Self.defaultOff

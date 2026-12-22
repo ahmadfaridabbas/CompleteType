@@ -23,6 +23,7 @@ Esc          dismiss
 PRIVACY
 Suggestions are made on your Mac, and what you type is never sent anywhere. It is
 saved only if you turn on learning in Settings, which keeps suggestions you accept.
-Password fields are skipped. The app goes online only to download the model.
+Password fields are skipped. The app goes online only to download the
+model and to check for updates, which you can turn off in Settings.
 
 MIT License. (c) 2026 Ahmad Farid Abbas

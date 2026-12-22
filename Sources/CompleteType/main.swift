@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         item.menu = menu
         installEditMenu()
         controller.start()
+        Updater.shared.start()
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
             guard let item = self?.item else { return }
             let w = item.button?.window
@@ -68,6 +69,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             add("Suggest in \(app.localizedName ?? id)", #selector(toggleApp), on: !settings.disabledApps.contains(id))
         }
         menu.addItem(.separator())
+        if let r = Updater.shared.available { add("Update to \(r.version)…", #selector(openSettings)) }
+        else { add("Check for Updates…", #selector(checkForUpdates)) }
         add("Settings…", #selector(openSettings), key: ",")
         add("Quit CompleteType", #selector(quit), key: "q")
     }
@@ -79,6 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if settings.disabledApps.remove(id) == nil { settings.disabledApps.insert(id) }
         controller.clear()
     }
+    @objc private func checkForUpdates() { Updater.shared.check(); openSettings() }
     @objc private func quit() { NSApp.terminate(nil) }
     @objc private func openSettings() {
         if window == nil {
