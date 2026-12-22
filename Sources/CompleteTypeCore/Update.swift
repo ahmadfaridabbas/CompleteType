@@ -25,8 +25,8 @@ public enum UpdateError: LocalizedError, Equatable {
 /// The steps of an update, kept free of UI so they can be tested.
 public enum Update {
     public static let page = URL(string: "https://github.com/ahmadfaridabbas/CompleteType/releases/latest")!
-    public static let feed = URL(string: "https://api.github.com/repos/ahmadfaridabbas/CompleteType/releases/latest")!
     static let archives = "https://github.com/ahmadfaridabbas/CompleteType/releases/download/"
+    static let tags = "https://github.com/ahmadfaridabbas/CompleteType/releases/tag/v"
 
     /// "1.2.3" as numbers, or nil for anything else.
     static func numbers(_ version: String) -> [Int]? {
@@ -42,19 +42,14 @@ public enum Update {
         return y.lexicographicallyPrecedes(x)
     }
 
-    /// Reads GitHub's answer. Returns nil when this copy is already the newest.
-    public static func parse(_ data: Data, current: String) throws -> Release? {
-        struct Answer: Decodable {
-            struct Asset: Decodable { let name: String; let browser_download_url: String }
-            let tag_name: String; let assets: [Asset]
-        }
-        guard let a = try? JSONDecoder().decode(Answer.self, from: data) else { throw UpdateError.server }
-        let version = a.tag_name.hasPrefix("v") ? String(a.tag_name.dropFirst()) : a.tag_name
+    /// Reads the version from the address the latest release page leads to. GitHub's API would
+    /// answer this too, but refuses networks that many people share. Nil when this copy is the newest.
+    public static func parse(latestPage url: URL?, current: String) throws -> Release? {
+        guard let address = url?.absoluteString, address.hasPrefix(tags) else { throw UpdateError.server }
+        let version = String(address.dropFirst(tags.count))
         guard numbers(version) != nil else { throw UpdateError.server }
         guard isNewer(version, than: current) else { return nil }
-        guard let asset = a.assets.first(where: { $0.name == "CompleteType-\(version).zip" }),
-              asset.browser_download_url.hasPrefix(archives), let url = URL(string: asset.browser_download_url) else { throw UpdateError.noArchive }
-        return Release(version: version, archive: url)
+        return Release(version: version, archive: URL(string: "\(archives)v\(version)/CompleteType-\(version).zip")!)
     }
 
     /// False for a copy on a disk image, in a read-only folder, or one macOS runs from a hidden place.

@@ -30,7 +30,7 @@ A native Mac menu bar app that suggests your next words as you type, in most app
 
 ## Install
 
-1. Download `CompleteType-1.2.dmg` from [Releases](https://github.com/ahmadfaridabbas/CompleteType/releases/latest), open it and drag CompleteType to Applications.
+1. Download `CompleteType-1.2.1.dmg` from [Releases](https://github.com/ahmadfaridabbas/CompleteType/releases/latest), open it and drag CompleteType to Applications.
 2. Open it. This build is **not Apple-notarized**, so macOS will say it can't verify the developer. Click **Done**, then **Open Anyway** in **System Settings → Privacy & Security**.
 3. Click **Allow** in CompleteType's window, then:
    - **macOS 27.3 or later:** under **System & App Protection Override**, click **+**, choose CompleteType under **Recently Requested**, choose **Override System Protections**, and confirm.

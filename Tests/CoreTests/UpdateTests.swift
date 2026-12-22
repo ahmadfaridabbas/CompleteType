@@ -19,17 +19,16 @@ final class UpdateTests: XCTestCase {
         }
     }
 
-    private func answer(_ tag: String, _ name: String, _ url: String) -> Data {
-        Data(#"{"tag_name":"\#(tag)","assets":[{"name":"SHA256SUMS.txt","browser_download_url":"x"},{"name":"\#(name)","browser_download_url":"\#(url)"}]}"#.utf8)
-    }
     func testParse() throws {
-        let good = Update.archives + "v1.2/CompleteType-1.2.zip"
-        XCTAssertEqual(try Update.parse(answer("v1.2", "CompleteType-1.2.zip", good), current: "1.1")?.archive.absoluteString, good)
-        XCTAssertNil(try Update.parse(answer("v1.2", "CompleteType-1.2.zip", good), current: "1.2"))
-        XCTAssertNil(try Update.parse(answer("v1.1", "x", "x"), current: "1.1"))
-        XCTAssertThrowsError(try Update.parse(answer("v1.2", "CompleteType-1.2.zip", "https://example.com/CompleteType-1.2.zip"), current: "1.1"))
-        XCTAssertThrowsError(try Update.parse(answer("v1.2", "CompleteType-1.2.dmg", good), current: "1.1"))
-        XCTAssertThrowsError(try Update.parse(Data("{}".utf8), current: "1.1"))
+        let page = { URL(string: "https://github.com/ahmadfaridabbas/CompleteType/releases/" + $0) }
+        XCTAssertEqual(try Update.parse(latestPage: page("tag/v1.2"), current: "1.1"),
+                       Release(version: "1.2", archive: page("download/v1.2/CompleteType-1.2.zip")!))
+        XCTAssertNil(try Update.parse(latestPage: page("tag/v1.2"), current: "1.2"))
+        XCTAssertNil(try Update.parse(latestPage: page("tag/v1.1"), current: "1.2"))
+        for bad in [page("latest"), page("tag/v1.3/../../x"), page("tag/vnext"), page(""), nil,
+                    URL(string: "https://example.com/releases/tag/v9")] {
+            XCTAssertThrowsError(try Update.parse(latestPage: bad, current: "1.1"), "\(String(describing: bad))")
+        }
     }
 
     @discardableResult

@@ -39,11 +39,11 @@ final class Updater: ObservableObject {
         state = .checking
         Task {
             do {
-                var r = URLRequest(url: Update.feed, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-                r.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-                let (data, response) = try await Self.session.data(for: r)
+                var r = URLRequest(url: Update.page, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+                r.httpMethod = "HEAD"
+                let (_, response) = try await Self.session.data(for: r)
                 guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw UpdateError.server }
-                let release = try Update.parse(data, current: version)
+                let release = try Update.parse(latestPage: response.url, current: version)
                 d.set(Date(), forKey: "lastUpdateCheck")
                 state = release.map(State.available) ?? .latest
                 log.notice("update check: \(release?.version ?? "up to date", privacy: .public)")
@@ -63,7 +63,8 @@ final class Updater: ObservableObject {
             do {
                 let (file, response) = try await Self.session.download(from: release.archive)
                 defer { try? FileManager.default.removeItem(at: file) }
-                guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw UpdateError.server }
+                let status = (response as? HTTPURLResponse)?.statusCode
+                guard status == 200 else { throw status == 404 ? UpdateError.noArchive : .server }
                 try await Task.detached {
                     try Update.install(archive: file, version: release.version, over: app, requirement: requirement)
                 }.value
