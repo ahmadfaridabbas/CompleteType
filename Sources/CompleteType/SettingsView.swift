@@ -5,9 +5,11 @@ import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @ObservedObject var settings = Settings.shared
+    @ObservedObject var learning = Learning.shared
     @ObservedObject var controller: Controller
     @ObservedObject var downloader: ModelDownloader
     @State private var atLogin = SMAppService.mainApp.status == .enabled
+    @State private var confirmErase = false
     @State private var loginError: String?
 
     var body: some View {
@@ -65,6 +67,26 @@ struct SettingsView: View {
                 TextField("About you", text: $settings.instructions, prompt: Text("Name, role, how you like to write"), axis: .vertical).lineLimit(2...5)
                 Toggle("Use copied text as context", isOn: $settings.useClipboard)
             }
+            Section("Learning") {
+                Toggle("Learn from suggestions I accept", isOn: $settings.learn)
+                    .onChange(of: settings.learn) { learning.refreshExamples() }
+                Text("Saves accepted suggestions, with up to four words before them, in a file on this Mac. Text with email addresses, links, long codes or four or more digits is skipped. A phrase is used once you have accepted it twice.")
+                    .font(.caption).foregroundStyle(.secondary)
+                LabeledContent("Phrases saved") {
+                    HStack {
+                        Text(learning.count.formatted())
+                        Button("Erase…") { confirmErase = true }.disabled(learning.count == 0)
+                    }
+                }
+                if !settings.learn, learning.count > 0 {
+                    Text("Learning is off. Saved phrases aren't used, but stay on this Mac until you erase them.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                if let e = learning.error { Text(e).font(.caption).foregroundStyle(.red) }
+            }
+            .confirmationDialog("Erase everything CompleteType has learned?", isPresented: $confirmErase) {
+                Button("Erase", role: .destructive) { learning.erase() }
+            } message: { Text("This can't be undone.") }
             Section("Off in these apps") {
                 ForEach(settings.disabledApps.sorted(), id: \.self) { id in
                     HStack {

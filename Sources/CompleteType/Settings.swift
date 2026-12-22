@@ -18,6 +18,7 @@ final class Settings: ObservableObject {
     @Published var tabAcceptsAll: Bool { didSet { d.set(tabAcceptsAll, forKey: "tabAcceptsAll") } }
     @Published var showIndicator: Bool { didSet { d.set(showIndicator, forKey: "showIndicator") } }
     @Published var useClipboard: Bool { didSet { d.set(useClipboard, forKey: "useClipboard") } }
+    @Published var learn: Bool { didSet { d.set(learn, forKey: "learn") } }
     @Published var instructions: String { didSet { d.set(instructions, forKey: "instructions") } }
     @Published var modelPath: String { didSet { d.set(modelPath, forKey: "modelPath") } }
     @Published var disabledApps: Set<String> { didSet { d.set(disabledApps.sorted(), forKey: "disabledApps") } }
@@ -30,6 +31,7 @@ final class Settings: ObservableObject {
         tabAcceptsAll = d.bool(forKey: "tabAcceptsAll")
         showIndicator = d.bool(forKey: "showIndicator")
         useClipboard = d.bool(forKey: "useClipboard")
+        learn = d.bool(forKey: "learn")
         instructions = d.string(forKey: "instructions") ?? ""
         modelPath = d.string(forKey: "modelPath") ?? ""
         disabledApps = d.stringArray(forKey: "disabledApps").map(Set.init) ?? Self.defaultOff

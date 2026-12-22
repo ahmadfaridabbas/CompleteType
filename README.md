@@ -22,6 +22,7 @@ A native Mac menu bar app that suggests your next words as you type, in most app
 - A small glyph above your text is bright when a suggestion is ready.
 - The menu shows how many words it has completed, in total and today.
 - Optional context: a note about you and your style, and copied text (off by default).
+- Optional learning from the suggestions you accept (off by default, with a button to erase it).
 - Turn it off everywhere or per app. Terminals and common password managers start off.
 - Works with other models in GGUF format.
 
@@ -29,7 +30,7 @@ A native Mac menu bar app that suggests your next words as you type, in most app
 
 ## Install
 
-1. Download `CompleteType-1.0.dmg` from [Releases](https://github.com/ahmadfaridabbas/CompleteType/releases/latest), open it and drag CompleteType to Applications.
+1. Download `CompleteType-1.1.dmg` from [Releases](https://github.com/ahmadfaridabbas/CompleteType/releases/latest), open it and drag CompleteType to Applications.
 2. Open it. This build is **not Apple-notarized**, so macOS will say it can't verify the developer. Click **Done**, then **Open Anyway** in **System Settings → Privacy & Security**.
 3. Click **Allow** in CompleteType's window, then:
    - **macOS 27.3 or later:** under **System & App Protection Override**, click **+**, choose CompleteType under **Recently Requested**, choose **Override System Protections**, and confirm.
@@ -42,6 +43,7 @@ Updates are manual, and macOS asks for the permission again after each one.
 
 - **Reads** the text field you are typing in. Password fields are skipped.
 - **Keeps** your settings, a count of completed words, and a system log of events and timings, never text.
+- **Learns** only if you turn it on. It then saves the suggestions you accept, each with up to four words before it, in `~/Library/Application Support/CompleteType/Learned.json`. The file is not encrypted by the app, is readable only by your user account and is left out of Time Machine backups. Text with email addresses, links, long codes or four or more digits is skipped, but other private text could be saved. **Erase** in Settings deletes it all.
 - **Goes online** only to download the model from Hugging Face, when you click Download. The file's SHA-256 is checked.
 
 The permission it needs is broad: it could let an app read and control everything on your Mac. CompleteType uses it to read the current text field, notice Tab and Esc, and type what you accept. The relevant code is in [`TextReader.swift`](Sources/CompleteType/TextReader.swift) and [`KeyTap.swift`](Sources/CompleteType/KeyTap.swift).

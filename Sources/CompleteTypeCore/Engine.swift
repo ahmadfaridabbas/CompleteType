@@ -6,6 +6,8 @@ public struct CompletionRequest: Sendable {
     public var text: String
     public var instructions = ""
     public var clipboard = ""
+    /// Phrases the user often writes, from learning.
+    public var examples: [String] = []
     public var maxWords = 8
     /// 0 shows nearly everything, 1 shows only very likely text.
     public var strictness = 0.4
@@ -129,6 +131,7 @@ public final class Engine: @unchecked Sendable {
         var p = ""
         if !r.instructions.isEmpty { p += "About the writer and their style: \(r.instructions.prefix(600))\n\n" }
         if !r.clipboard.isEmpty { p += "Related text:\n\(r.clipboard.prefix(800))\n\n" }
+        if !r.examples.isEmpty { p += "Phrases the writer often uses:\n\(r.examples.joined(separator: "\n").prefix(600))\n\n" }
         return p.isEmpty ? "" : p + "What the writer is typing:\n"
     }
 

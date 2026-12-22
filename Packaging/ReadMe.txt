@@ -21,7 +21,8 @@ Shift-Tab    accept the whole suggestion
 Esc          dismiss
 
 PRIVACY
-Suggestions are made on your Mac. What you type is never saved or sent anywhere.
+Suggestions are made on your Mac, and what you type is never sent anywhere. It is
+saved only if you turn on learning in Settings, which keeps suggestions you accept.
 Password fields are skipped. The app goes online only to download the model.
 
 MIT License. (c) 2026 Ahmad Farid Abbas

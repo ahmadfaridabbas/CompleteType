@@ -34,7 +34,7 @@
     "description": "A Mac menu bar app that suggests your next words in most apps, using an AI model that runs on your Mac.",
     "url": "https://ahmadfaridabbas.com/CompleteType/",
     "downloadUrl": "https://github.com/ahmadfaridabbas/CompleteType/releases/latest",
-    "softwareVersion": "1.0",
+    "softwareVersion": "1.1",
     "image": "https://ahmadfaridabbas.com/CompleteType/assets/og-image.png",
     "license": "https://github.com/ahmadfaridabbas/CompleteType/blob/main/LICENSE",
     "processorRequirements": "Apple silicon",
@@ -60,8 +60,8 @@
     <div>
       <h1>Finish your sentences, <em>one word at a time.</em></h1>
       <p class="intro">CompleteType suggests your next words as you type, in most Mac apps. The AI runs on your Mac, so what you write stays there.</p>
-      <a class="button" href="https://github.com/ahmadfaridabbas/CompleteType/releases/latest/download/CompleteType-1.0.dmg">Download for macOS</a>
-      <p class="meta">Version 1.0. Free. macOS 14 or later, Apple silicon.</p>
+      <a class="button" href="https://github.com/ahmadfaridabbas/CompleteType/releases/latest/download/CompleteType-1.1.dmg">Download for macOS</a>
+      <p class="meta">Version 1.1. Free. macOS 14 or later, Apple silicon.</p>
     </div>
     <figure class="demo">
       <div class="field">
@@ -101,7 +101,7 @@
     <div class="heading"><h2>Your words <em>stay on your Mac.</em></h2><p>The app goes online for one thing: downloading the AI model, when you ask it to.</p></div>
     <dl class="rows">
       <div><dt>What it reads</dt><dd>The text field you are typing in. Password fields are skipped. Copied text is used only if you turn that on.</dd></div>
-      <div><dt>What it keeps</dt><dd>Your settings, a count of completed words, and a short activity log with timings but no text.</dd></div>
+      <div><dt>What it keeps</dt><dd>Your settings, a count of completed words, and a short activity log with timings but no text. If you turn on learning, it also keeps suggestions you accept, with a few words before them.</dd></div>
       <div><dt>What it sends</dt><dd>Nothing you type. There is no analytics in the app.</dd></div>
       <div><dt>What it asks for</dt><dd>Broad access. To read and type in other apps it needs a powerful macOS permission, called System &amp; App Protection Override on macOS 27.3. Apple warns about it for good reason. The <a href="https://github.com/ahmadfaridabbas/CompleteType">source code</a> is open, so you can check what it does or build it yourself.</dd></div>
     </dl>
@@ -112,6 +112,7 @@
     <div class="faq">
       <details><summary>Does it work in every app?</summary><p>No. It works where an app shares its text through macOS accessibility features. Some apps don't, including some terminals and code editors. It only suggests at the end of a line.</p></details>
       <details><summary>Which AI model does it use?</summary><p>Gemma 4 E2B by Google, in a 2.84 GB version published by the llama.cpp team. The app downloads it once from Hugging Face and checks the file is intact. You can choose another model in the GGUF format in Settings.</p></details>
+      <details><summary>Does it learn from my typing?</summary><p>Only if you turn that on. It then remembers suggestions you accept, with up to four words before each, in a file on your Mac. It offers a phrase again once you have accepted it twice. It skips text with email addresses, links, long codes or four or more digits. You can erase everything it has learned in Settings.</p></details>
       <details><summary>Does it need the internet?</summary><p>Only to download the model. After that, suggestions work offline.</p></details>
       <details><summary>What do I need to run it?</summary><p>A Mac with Apple silicon (M1 or later), macOS 14 or later, and about 3.5 GB of free space. Intel Macs aren't supported.</p></details>
       <details><summary>Why does macOS warn me when I open it?</summary><p>The app isn't notarized by Apple, which needs a paid developer account. You allow it once in Privacy &amp; Security. Each release lists a SHA-256 checksum so you can confirm your download matches.</p></details>
@@ -123,7 +124,7 @@
     <div class="wrap install-inner">
       <div>
         <h2>Put it <em>on your Mac.</em></h2>
-        <a class="button" href="https://github.com/ahmadfaridabbas/CompleteType/releases/latest/download/CompleteType-1.0.dmg">Download CompleteType</a>
+        <a class="button" href="https://github.com/ahmadfaridabbas/CompleteType/releases/latest/download/CompleteType-1.1.dmg">Download CompleteType</a>
         <p class="meta">macOS 14 or later, Apple silicon. <a href="https://github.com/ahmadfaridabbas/CompleteType/releases">All releases and checksums</a></p>
       </div>
       <ol>

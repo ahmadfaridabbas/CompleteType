@@ -15,6 +15,7 @@ final class Controller: ObservableObject {
     @Published private(set) var trusted = Controller.hasAccess(prompt: false)
     let downloader = ModelDownloader(file: .gemma, folder: Settings.modelsFolder)
     private let settings = Settings.shared
+    private let learning = Learning.shared
     private let engine = Engine()
     private let tap = KeyTap()
     private let overlay = Overlay()
@@ -33,7 +34,7 @@ final class Controller: ObservableObject {
         tap.onKey = { [weak self] in self?.key($0) ?? false }
         tap.onMouse = { [weak self] in self?.clear() }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.clear() }
+            MainActor.assumeIsolated { self?.clear(); self?.learning.refreshExamples() }
         }
         reloadModel()
         log.notice("started, accessibility \(self.trusted, privacy: .public)")
@@ -110,6 +111,7 @@ final class Controller: ObservableObject {
     var frontApp: NSRunningApplication? { NSWorkspace.shared.frontmostApplication }
 
     func clear() {
+        learning.finish()
         generation += 1
         suggestion = nil
         remaining = ""
@@ -160,6 +162,7 @@ final class Controller: ObservableObject {
     private func accept(all: Bool) {
         let part = all ? remaining : TextLogic.nextWord(remaining)
         remaining = String(remaining.dropFirst(part.count))
+        if let s = suggestion { learning.accepted(String(s.text.dropLast(remaining.count)), before: s.anchor) }
         log.notice("accepted \(all ? "all" : "one word", privacy: .public)")
         overlay.hide()
         KeyTap.type(part)
@@ -197,15 +200,27 @@ final class Controller: ObservableObject {
             present(left, at: s)
             return
         }
+        learning.finish()
         suggestion = nil
         remaining = ""
         overlay.hide()
+        if let known = learning.recall(after: s.before) {
+            let text = TextLogic.trim(known, maxWords: settings.maxWords, complete: true)
+            if !text.isEmpty {
+                suggestion = (s.before, text)
+                remaining = text
+                present(text, at: s)
+                log.notice("suggested \(text.count, privacy: .public) characters from learning")
+                return
+            }
+        }
         indicate(.thinking, at: s)
 
         var r = CompletionRequest(text: s.before)
         r.maxWords = settings.maxWords
         r.strictness = settings.strictness
         r.instructions = settings.instructions
+        r.examples = learning.examples
         if settings.useClipboard { r.clipboard = Self.clipboardText() }
         let began = Date()
         engine.complete(r) { [weak self] text in
