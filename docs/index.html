@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CompleteType: Private AI autocomplete for Mac</title>
+  <meta name="description" content="CompleteType is a free, open-source Mac app that suggests your next words in most apps. The AI runs on your Mac, with no account and no word limit.">
+  <meta name="author" content="Ahmad Farid Abbas">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0c1413">
+  <link rel="canonical" href="https://ahmadfaridabbas.com/CompleteType/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CompleteType">
+  <meta property="og:title" content="CompleteType: Private AI autocomplete for Mac">
+  <meta property="og:description" content="Suggests your next words in most Mac apps. Free, open source, and the AI runs on your Mac.">
+  <meta property="og:url" content="https://ahmadfaridabbas.com/CompleteType/">
+  <meta property="og:image" content="https://ahmadfaridabbas.com/CompleteType/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CompleteType. Finish your sentences, one word at a time.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CompleteType",
+    "operatingSystem": "macOS 14.0 or later",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "A Mac menu bar app that suggests your next words in most apps, using an AI model that runs on your Mac.",
+    "url": "https://ahmadfaridabbas.com/CompleteType/",
+    "downloadUrl": "https://github.com/ahmadfaridabbas/CompleteType/releases/latest",
+    "softwareVersion": "1.0",
+    "image": "https://ahmadfaridabbas.com/CompleteType/assets/og-image.png",
+    "license": "https://github.com/ahmadfaridabbas/CompleteType/blob/main/LICENSE",
+    "processorRequirements": "Apple silicon",
+    "author": { "@type": "Person", "name": "Ahmad Farid Abbas" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><img src="assets/icon-192.png" alt="" width="36" height="36">CompleteType</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#install">Install</a>
+      <a href="https://github.com/ahmadfaridabbas/CompleteType">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div>
+      <h1>Finish your sentences, <em>one word at a time.</em></h1>
+      <p class="intro">CompleteType suggests your next words as you type, in most Mac apps. The AI runs on your Mac, so what you write stays there.</p>
+      <a class="button" href="https://github.com/ahmadfaridabbas/CompleteType/releases/latest/download/CompleteType-1.0.dmg">Download for macOS</a>
+      <p class="meta">Version 1.0. Free. macOS 14 or later, Apple silicon.</p>
+    </div>
+    <figure class="demo">
+      <div class="field">
+        <svg class="glyph" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="edge" d="M2.6 2.6C4 2.6 5 3.2 5 4.2C5 3.2 6 2.6 7.4 2.6M2.6 15.4C4 15.4 5 14.8 5 13.8C5 14.8 6 15.4 7.4 15.4M5 4.2V13.8M9.2 9H15.4M12.5 6.1L15.4 9L12.5 11.9"/><path class="ink" d="M2.6 2.6C4 2.6 5 3.2 5 4.2C5 3.2 6 2.6 7.4 2.6M2.6 15.4C4 15.4 5 14.8 5 13.8C5 14.8 6 15.4 7.4 15.4M5 4.2V13.8M9.2 9H15.4M12.5 6.1L15.4 9L12.5 11.9"/></g></svg>
+        <p id="demo-text"><span id="typed">I look forward to hea</span><span class="caret" aria-hidden="true"></span><span id="ghost">ring from you soon.</span></p>
+      </div>
+      <div class="keys">
+        <button type="button" id="key-tab"><kbd>Tab</kbd> next word</button>
+        <button type="button" id="key-all"><kbd>Shift</kbd><kbd>Tab</kbd> everything</button>
+      </div>
+      <figcaption>Try the buttons. This is an illustration, using suggestions the app really made in testing.</figcaption>
+    </figure>
+  </section>
+
+  <section id="how" class="wrap">
+    <div class="heading"><h2>Three keys. <em>That's all of it.</em></h2><p>Keep typing and a suggestion follows your cursor in grey. Ignore it, or take as much of it as you want.</p></div>
+    <dl class="rows">
+      <div><dt><kbd>Tab</kbd></dt><dd><strong>Takes the next word.</strong> Press it again for the one after.</dd></div>
+      <div><dt><kbd>Shift</kbd> <kbd>Tab</kbd></dt><dd><strong>Takes the whole suggestion.</strong> You can swap the two in Settings.</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd><strong>Sends it away.</strong> Typing something different does too.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <div class="heading"><h2>Made to <em>stay out of the way.</em></h2><p>It lives in the menu bar and only speaks up when it has a confident guess.</p></div>
+    <div class="features">
+      <div><h3>No limits</h3><p>No account, no subscription and no daily word allowance.</p></div>
+      <div><h3>Quick</h3><p>Most suggestions took under a fifth of a second on an M4 Mac.</p></div>
+      <div><h3>Finishes half-typed words</h3><p>Stop at “ques” and it can offer “questions”.</p></div>
+      <div><h3>Your voice</h3><p>Tell it your name, role and how you like to write.</p></div>
+      <div><h3>Off where you want</h3><p>Turn it off in any app. Terminals and common password managers start off.</p></div>
+      <div><h3>Counts your words</h3><p>The menu shows how many words it has completed for you.</p></div>
+    </div>
+  </section>
+
+  <section id="privacy" class="wrap">
+    <div class="heading"><h2>Your words <em>stay on your Mac.</em></h2><p>The app goes online for one thing: downloading the AI model, when you ask it to.</p></div>
+    <dl class="rows">
+      <div><dt>What it reads</dt><dd>The text field you are typing in. Password fields are skipped. Copied text is used only if you turn that on.</dd></div>
+      <div><dt>What it keeps</dt><dd>Your settings, a count of completed words, and a short activity log with timings but no text.</dd></div>
+      <div><dt>What it sends</dt><dd>Nothing you type. There is no analytics in the app.</dd></div>
+      <div><dt>What it asks for</dt><dd>Broad access. To read and type in other apps it needs a powerful macOS permission, called System &amp; App Protection Override on macOS 27.3. Apple warns about it for good reason. The <a href="https://github.com/ahmadfaridabbas/CompleteType">source code</a> is open, so you can check what it does or build it yourself.</dd></div>
+    </dl>
+  </section>
+
+  <section id="faq" class="wrap">
+    <div class="heading"><h2>Questions, <em>answered.</em></h2></div>
+    <div class="faq">
+      <details><summary>Does it work in every app?</summary><p>No. It works where an app shares its text through macOS accessibility features. Some apps don't, including some terminals and code editors. It only suggests at the end of a line.</p></details>
+      <details><summary>Which AI model does it use?</summary><p>Gemma 4 E2B by Google, in a 2.84 GB version published by the llama.cpp team. The app downloads it once from Hugging Face and checks the file is intact. You can choose another model in the GGUF format in Settings.</p></details>
+      <details><summary>Does it need the internet?</summary><p>Only to download the model. After that, suggestions work offline.</p></details>
+      <details><summary>What do I need to run it?</summary><p>A Mac with Apple silicon (M1 or later), macOS 14 or later, and about 3.5 GB of free space. Intel Macs aren't supported.</p></details>
+      <details><summary>Why does macOS warn me when I open it?</summary><p>The app isn't notarized by Apple, which needs a paid developer account. You allow it once in Privacy &amp; Security. Each release lists a SHA-256 checksum so you can confirm your download matches.</p></details>
+      <details><summary>How do updates work?</summary><p>Download the new version from GitHub and replace the old one. Until the app is notarized, macOS will ask you for its permission again after each update.</p></details>
+    </div>
+  </section>
+
+  <section id="install" class="install">
+    <div class="wrap install-inner">
+      <div>
+        <h2>Put it <em>on your Mac.</em></h2>
+        <a class="button" href="https://github.com/ahmadfaridabbas/CompleteType/releases/latest/download/CompleteType-1.0.dmg">Download CompleteType</a>
+        <p class="meta">macOS 14 or later, Apple silicon. <a href="https://github.com/ahmadfaridabbas/CompleteType/releases">All releases and checksums</a></p>
+      </div>
+      <ol>
+        <li><h3>Move it to Applications</h3><p>Open the disk image and drag CompleteType across.</p></li>
+        <li><h3>Open it once</h3><p>macOS will say it can't verify the developer. Click Done, then choose <strong>Open Anyway</strong> in System Settings, under Privacy &amp; Security.</p></li>
+        <li><h3>Give it access</h3><p>Click <strong>Allow</strong> in the app. On macOS 27.3 or later, click <strong>+</strong>, pick CompleteType under Recently Requested, then choose <strong>Override System Protections</strong>. On earlier versions, switch it on in the list.</p></li>
+        <li><h3>Download the model</h3><p>One click, 2.84 GB. Then start typing.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a class="brand" href="#top"><img src="assets/icon-192.png" alt="" width="36" height="36">CompleteType</a>
+  <p>One word at a time<br><a href="https://github.com/ahmadfaridabbas/CompleteType/blob/main/LICENSE">MIT License</a> · © 2026 Ahmad Farid Abbas</p>
+</footer>
+</body>
+</html>
