@@ -37,6 +37,8 @@ struct SettingsView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 LabeledContent("Model") { Text(modelStatus) }
+                Text("CompleteType works in apps that expose their text through macOS accessibility. Suggestions appear only at the end of a line. Setup needs app access and a one-time 2.84 GB model download.")
+                    .font(.caption).foregroundStyle(.secondary)
                 if controller.modelState == .missing || downloader.isBusy { download }
                 HStack {
                     Picker("Use", selection: $settings.modelPath) {
@@ -59,6 +61,8 @@ struct SettingsView: View {
                 LabeledContent("Show") {
                     Slider(value: $settings.strictness, in: 0...1) { EmptyView() } minimumValueLabel: { Text("More") } maximumValueLabel: { Text("Surer") }
                 }
+                Text("Choose whether CompleteType offers more suggestions or waits for a more confident match.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Picker("Tab accepts", selection: $settings.tabAcceptsAll) {
                     Text("One word").tag(false)
                     Text("Everything").tag(true)

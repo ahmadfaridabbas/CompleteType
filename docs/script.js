@@ -29,3 +29,8 @@ function show(i) {
 
 document.querySelector('#key-tab').addEventListener('click', () => accept(false));
 document.querySelector('#key-all').addEventListener('click', () => accept(true));
+document.querySelector('#key-esc').addEventListener('click', () => {
+  clearTimeout(next);
+  ghost.textContent = '';
+  next = setTimeout(() => show(index + 1), 1800);
+});

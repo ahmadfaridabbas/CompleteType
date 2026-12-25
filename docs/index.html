@@ -61,16 +61,18 @@
       <h1>Finish your sentences, <em>one word at a time.</em></h1>
       <p class="intro">CompleteType suggests your next words as you type, in most Mac apps. The AI runs on your Mac, so what you write stays there.</p>
       <a class="button" href="https://github.com/ahmadfaridabbas/CompleteType/releases/latest/download/CompleteType-1.2.1.dmg">Download for macOS</a>
-      <p class="meta">Version 1.2.1. Free. macOS 14 or later, Apple silicon.</p>
+      <p class="meta">Version 1.2.1. Free. macOS 14 or later, Apple silicon. Setup requires broad app access and a one-time 2.84 GB model download.</p>
+      <p class="compat-note">Works in apps that share text through macOS accessibility features, and only at the end of a line.</p>
     </div>
     <figure class="demo">
       <div class="field">
         <svg class="glyph" viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="edge" d="M2.6 2.6C4 2.6 5 3.2 5 4.2C5 3.2 6 2.6 7.4 2.6M2.6 15.4C4 15.4 5 14.8 5 13.8C5 14.8 6 15.4 7.4 15.4M5 4.2V13.8M9.2 9H15.4M12.5 6.1L15.4 9L12.5 11.9"/><path class="ink" d="M2.6 2.6C4 2.6 5 3.2 5 4.2C5 3.2 6 2.6 7.4 2.6M2.6 15.4C4 15.4 5 14.8 5 13.8C5 14.8 6 15.4 7.4 15.4M5 4.2V13.8M9.2 9H15.4M12.5 6.1L15.4 9L12.5 11.9"/></g></svg>
-        <p id="demo-text"><span id="typed">I look forward to hea</span><span class="caret" aria-hidden="true"></span><span id="ghost">ring from you soon.</span></p>
+        <p id="demo-text" aria-live="polite"><span id="typed">I look forward to hea</span><span class="caret" aria-hidden="true"></span><span id="ghost">ring from you soon.</span></p>
       </div>
       <div class="keys">
         <button type="button" id="key-tab"><kbd>Tab</kbd> next word</button>
         <button type="button" id="key-all"><kbd>Shift</kbd><kbd>Tab</kbd> everything</button>
+        <button type="button" id="key-esc"><kbd>Esc</kbd> dismiss</button>
       </div>
       <figcaption>Try the buttons. This is an illustration, using suggestions the app really made in testing.</figcaption>
     </figure>
