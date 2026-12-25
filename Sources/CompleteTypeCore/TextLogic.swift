@@ -46,9 +46,9 @@ public enum TextLogic {
     /// Cuts a completion before the first adjacent repetition of up to four words.
     /// Greedy decoding can otherwise repeat a confident word or phrase until the
     /// completion limit is reached.
-    public static func stopBeforeRepeatedPhrase(_ s: String) -> String {
+    public static func stopBeforeRepeatedPattern(_ s: String) -> String {
         let words = s.split(whereSeparator: \.isWhitespace)
-        guard words.count > 1 else { return s }
+        guard words.count > 1 else { return stopBeforeRepeatedCharacterRun(s) }
         let normalized = words.map {
             String($0).trimmingCharacters(in: .punctuationCharacters).lowercased()
         }
@@ -61,6 +61,34 @@ public enum TextLogic {
                     var prefix = String(s[..<words[second].startIndex])
                     while let last = prefix.last, last.isWhitespace { prefix.removeLast() }
                     return prefix
+                }
+            }
+        }
+        return stopBeforeRepeatedCharacterRun(s)
+    }
+
+    /// Some decode loops have no spaces (for example, "mnopqrstmnopqrst...").
+    /// Stop after one copy of a 4+ character pattern repeated twice, or a shorter
+    /// pattern repeated six times, which avoids flagging ordinary short sequences.
+    /// Checking only the last 128 characters keeps this inexpensive per token.
+    private static func stopBeforeRepeatedCharacterRun(_ s: String) -> String {
+        for word in s.split(whereSeparator: \.isWhitespace) {
+            let offset = max(0, word.count - 128)
+            let chars = Array(word.suffix(128))
+            guard chars.count >= 8 else { continue }
+            for start in chars.indices {
+                let longest = min(32, (chars.count - start) / 2)
+                guard longest > 0 else { continue }
+                for length in 1...longest {
+                    let repeats = length >= 4 ? 2 : 6
+                    guard start + length * repeats <= chars.count else { continue }
+                    let first = start..<(start + length)
+                    if (1..<repeats).allSatisfy({ repetition in
+                        chars[first].elementsEqual(chars[(start + length * repetition)..<(start + length * (repetition + 1))])
+                    }) {
+                        let end = word.index(word.startIndex, offsetBy: offset + start + length)
+                        return String(s[..<end])
+                    }
                 }
             }
         }

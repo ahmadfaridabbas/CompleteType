@@ -32,11 +32,17 @@ final class TextLogicTests: XCTestCase {
         XCTAssertEqual(TextLogic.wordCount("  "), 0)
     }
     func testStopsRepeatedSingleWord() {
-        XCTAssertEqual(TextLogic.stopBeforeRepeatedPhrase(" yourself yourself yourself"), " yourself")
+        XCTAssertEqual(TextLogic.stopBeforeRepeatedPattern(" yourself yourself yourself"), " yourself")
     }
     func testStopsRepeatedPhrase() {
-        XCTAssertEqual(TextLogic.stopBeforeRepeatedPhrase("ticated and sophisticated and sophisticated and"), "ticated and sophisticated")
-        XCTAssertEqual(TextLogic.stopBeforeRepeatedPhrase("I look forward to hearing from you"), "I look forward to hearing from you")
+        XCTAssertEqual(TextLogic.stopBeforeRepeatedPattern("ticated and sophisticated and sophisticated and"), "ticated and sophisticated")
+        XCTAssertEqual(TextLogic.stopBeforeRepeatedPattern("I look forward to hearing from you"), "I look forward to hearing from you")
+    }
+    func testStopsRepeatedCharacterRun() {
+        XCTAssertEqual(TextLogic.stopBeforeRepeatedPattern(" opqrstmnopqrstmnopqrstmnopqrst"), " opqrstmn")
+        XCTAssertEqual(TextLogic.stopBeforeRepeatedPattern(" mnmnmnmnmnmn"), " mn")
+        XCTAssertEqual(TextLogic.stopBeforeRepeatedPattern(" mnmn"), " mnmn")
+        XCTAssertEqual(TextLogic.stopBeforeRepeatedPattern(" banana cabana"), " banana cabana")
     }
     func testTrim() {
         XCTAssertEqual(TextLogic.trim(" one two thr", maxWords: 8, complete: false), " one two")

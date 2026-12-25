@@ -238,7 +238,7 @@ public final class Engine: @unchecked Sendable {
             }
             out += piece
             var s = String(decoding: out, as: UTF8.self)
-            let guarded = TextLogic.stopBeforeRepeatedPhrase(s)
+            let guarded = TextLogic.stopBeforeRepeatedPattern(s)
             if guarded != s {
                 s = guarded
                 out = Array(s.utf8)
