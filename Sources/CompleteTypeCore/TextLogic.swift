@@ -43,6 +43,30 @@ public enum TextLogic {
     /// Counts words, including a finished part of one such as "tions."
     public static func wordCount(_ s: String) -> Int { s.split(whereSeparator: \.isWhitespace).count }
 
+    /// Cuts a completion before the first adjacent repetition of up to four words.
+    /// Greedy decoding can otherwise repeat a confident word or phrase until the
+    /// completion limit is reached.
+    public static func stopBeforeRepeatedPhrase(_ s: String) -> String {
+        let words = s.split(whereSeparator: \.isWhitespace)
+        guard words.count > 1 else { return s }
+        let normalized = words.map {
+            String($0).trimmingCharacters(in: .punctuationCharacters).lowercased()
+        }
+        for second in 1..<words.count {
+            let longest = min(4, second, words.count - second)
+            guard longest > 0 else { continue }
+            for length in stride(from: longest, through: 1, by: -1) {
+                let first = second - length
+                if (0..<length).allSatisfy({ normalized[first + $0] == normalized[second + $0] }) {
+                    var prefix = String(s[..<words[second].startIndex])
+                    while let last = prefix.last, last.isWhitespace { prefix.removeLast() }
+                    return prefix
+                }
+            }
+        }
+        return s
+    }
+
     /// If the user typed (or accepted) part of a suggestion, returns what is left.
     /// Returns nil when the text no longer follows the suggestion.
     public static func remainder(anchor: String, suggestion: String, now: String) -> String? {

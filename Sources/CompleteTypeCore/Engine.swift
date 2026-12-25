@@ -237,7 +237,14 @@ public final class Engine: @unchecked Sendable {
                 break
             }
             out += piece
-            let s = String(decoding: out, as: UTF8.self)
+            var s = String(decoding: out, as: UTF8.self)
+            let guarded = TextLogic.stopBeforeRepeatedPhrase(s)
+            if guarded != s {
+                s = guarded
+                out = Array(s.utf8)
+                complete = true
+                break
+            }
             if s.split(separator: " ").count > r.maxWords { break }
             if let l = s.last, ".!?".contains(l), s.count > 12 { complete = true; break }
             try decode([llama_token(token)])
