@@ -1,4 +1,5 @@
 import AppKit
+import CompleteTypeCore
 
 /// Draws the suggestion next to the caret. It never takes focus or clicks.
 @MainActor
@@ -46,28 +47,18 @@ final class Overlay {
         label.font = font
         label.stringValue = text
         let size = label.intrinsicContentSize
+        label.lineBreakMode = .byTruncatingTail
+        label.cell?.wraps = false
+        label.cell?.isScrollable = false
         let anchor = s.caret ?? s.field.map { CGRect(x: $0.minX + 4, y: $0.minY, width: 0, height: 0) }
         guard let anchor else { return hide() }
         let screen = Self.screen(for: s)
-        let limit = min(screen.maxX, s.field?.maxX ?? screen.maxX)
 
-        // Keep suggestions in the text flow. When the whole completion cannot fit
-        // on this line, wrap it at the field edge instead of drawing a separate pill.
         if s.caret != nil {
-            let room = limit - anchor.maxX
-            let nextLine = room < max(font.pointSize * 1.5, 24)
-            let x = nextLine ? (s.field?.minX ?? anchor.minX) + 4 : anchor.maxX - 2
-            let width = nextLine
-                ? max(24, (s.field?.width ?? screen.maxX - x) - 8)
-                : max(24, limit - x)
-            let lineHeight = max(line, size.height)
-            let firstLineMidY = nextLine ? anchor.midY - lineHeight : anchor.midY
-            let textSize = NSAttributedString(string: text, attributes: [.font: font])
-                .boundingRect(with: NSSize(width: width, height: .greatestFiniteMagnitude),
-                              options: [.usesLineFragmentOrigin, .usesFontLeading]).size
-            let height = max(lineHeight, ceil(textSize.height))
-            let f = CGRect(x: x, y: firstLineMidY - height + lineHeight / 2,
-                           width: width, height: height)
+            guard let f = InlineCompletionLayout.frame(
+                caret: anchor, field: s.field, screen: screen,
+                lineHeight: max(line, size.height), minimumWidth: 12
+            ) else { return hide() }
             pill.isHidden = true
             label.textColor = NSColor(white: 0.55, alpha: 1)
             panel.setFrame(f, display: false)
@@ -78,8 +69,6 @@ final class Overlay {
 
         // Without a caret, retain the field-anchored fallback.
         pill.isHidden = false
-        label.lineBreakMode = .byTruncatingTail
-        label.cell?.wraps = false
         label.textColor = .labelColor
         let w = min(size.width + 16, screen.width - 16), h = size.height + 6
         let x = max(screen.minX + 8, min(anchor.minX, screen.maxX - w - 8))

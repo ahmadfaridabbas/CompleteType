@@ -55,4 +55,29 @@ final class TextLogicTests: XCTestCase {
         XCTAssertTrue(TextLogic.window(a + "x").hasPrefix(TextLogic.window(a)))
         XCTAssertEqual(TextLogic.window("short"), "short")
     }
+
+    func testInlineCompletionStaysBesideCaretAndClipsToCurrentLine() {
+        let caret = CGRect(x: 120, y: 200, width: 0, height: 20)
+        let field = CGRect(x: 80, y: 180, width: 160, height: 40)
+        let screen = CGRect(x: 0, y: 0, width: 500, height: 400)
+
+        let frame = InlineCompletionLayout.frame(caret: caret, field: field, screen: screen,
+                                                 lineHeight: 20, minimumWidth: 12)
+
+        XCTAssertEqual(frame?.minX, 118)
+        XCTAssertEqual(frame?.midY, caret.midY)
+        XCTAssertEqual(frame?.maxX, field.maxX)
+        XCTAssertEqual(frame?.height, 20)
+    }
+
+    func testInlineCompletionHidesWhenNoRoomRemainsOnCurrentLine() {
+        let caret = CGRect(x: 138, y: 200, width: 0, height: 20)
+        let field = CGRect(x: 80, y: 180, width: 60, height: 40)
+        let screen = CGRect(x: 0, y: 0, width: 500, height: 400)
+
+        let frame = InlineCompletionLayout.frame(caret: caret, field: field, screen: screen,
+                                                 lineHeight: 20, minimumWidth: 12)
+
+        XCTAssertNil(frame)
+    }
 }
